@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberHands — Neon Hand Tracker</title>
+  <meta name="description" content="Real-time cyberpunk hand tracking visualizer using MediaPipe Hands and HTML5 Canvas." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <video id="webcam" autoplay playsinline></video>
+  <canvas id="output-canvas"></canvas>
+
+  <!-- Scanline overlay -->
+  <div id="scanlines"></div>
+
+  <!-- HUD Panel -->
+  <div id="hud-panel">
+    <div class="hud-title">
+      <span class="hud-icon">◈</span> CYBERHANDS <span class="hud-version">v2.1</span>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-row">
+      <span class="hud-label">STATUS</span>
+      <span class="hud-value" id="hud-status">INITIALIZING</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">HANDS DETECTED</span>
+      <span class="hud-value" id="hud-hands">0</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">SPREAD</span>
+      <span class="hud-value" id="hud-spread">—</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">FPS</span>
+      <span class="hud-value" id="hud-fps">0</span>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-spread-bar-container">
+      <div class="hud-spread-bar" id="hud-spread-bar"></div>
+    </div>
+  </div>
+
+  <!-- Corner decorations -->
+  <div class="corner-deco top-left"></div>
+  <div class="corner-deco top-right"></div>
+  <div class="corner-deco bottom-left"></div>
+  <div class="corner-deco bottom-right"></div>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay">
+    <div class="loader-ring"></div>
+    <div class="loader-text">INITIALIZING NEURAL LINK</div>
+    <div class="loader-sub">Loading MediaPipe Hands...</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
